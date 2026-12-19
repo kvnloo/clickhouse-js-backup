@@ -2,9 +2,10 @@
 
 ## Bug fixes
 
-- `command()` and `exec()` now use `use_multipart_params` and `use_multipart_params_auto`, from the client config and from the request, in the same way as `query()`. Before, only `query()` used them: `command()` and `exec()` always sent `query_params` in the URL, so a command that binds a large array, such as an `INSERT ... SELECT ... WHERE id IN {ids:Array(String)}`, could fail with `HTTP request URI invalid or too long` or an HTTP 414 from a proxy. An `exec()` with `values` still sends `query_params` in the URL, because the values are the request body. ([#1394])
+- `command()` and `exec()` now use `use_multipart_params` and `use_multipart_params_auto`, from the client config and from the request, in the same way as `query()`. Before, only `query()` used them: `command()` and `exec()` always sent `query_params` in the URL, so a command that binds a large array, such as an `INSERT ... SELECT ... WHERE id IN {ids:Array(String)}`, could fail with `HTTP request URI invalid or too long` or an HTTP 414 from a proxy. ([#1395])
+- A multipart `query()`, `command()` or `exec()` now replaces a custom `content-type` header, in any letter case, from `http_headers`. Before, `fetch()` joined it with the multipart `Content-Type`, and the server could not read the form. ([#1395])
 
-[#1394]: https://github.com/ClickHouse/clickhouse-js/issues/1394
+[#1395]: https://github.com/ClickHouse/clickhouse-js/pull/1395
 
 # 1.26.0
 
